@@ -1,10 +1,10 @@
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import dotenv from "dotenv";
+//import dotenv from "dotenv";
 
-dotenv.config();
-
+//dotenv.config();
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 interface QuizQuestion {
   question: string;
   options: string[];
@@ -25,7 +25,6 @@ const QuizApp: React.FC = () => {
   const [userAnswers, setUserAnswers] = useState<number[]>([]);
   const [showResults, setShowResults] = useState<boolean>(false);
 
-  const API_URL = process.env.VITE_API_URL || 'http://localhost:5000';
 
   const handleGenerateQuiz = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
